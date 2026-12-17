@@ -1,3 +1,4 @@
+# Depuração com impressão 
 library(shiny)
 
 ui <- fluidPage(

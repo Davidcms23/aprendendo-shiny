@@ -1,21 +1,26 @@
 library(shiny)
 
-f <- function(x) g(x) # 193
-g <- function(x) h(x) # 194
-h <- function(x) {
-  as.numeric(x) * 2
-} # as.numeric(x)
-
 ui <- fluidPage(
-  selectInput("n", "N", 1:10),
-  plotOutput("plot")
+  sliderInput("x", "x", value = 1, min = 0, max = 10),
+  sliderInput("y", "y", value = 2, min = 0, max = 10),
+  sliderInput("z", "z", value = 3, min = 0, max = 10),
+  textOutput("total")
 )
 server <- function(input, output, session) {
-  output$plot <- renderPlot({
-    n <- f(input$n) # 192
-    plot(head(cars, n))
-  }, res = 96)
+  observeEvent(input$x, {
+    message(glue("Autalizando y de {input$y} para {input$x * 2}"))
+    updateSliderInput(session, "y", value = input$x * 2)
+  })
+  
+  total <- reactive({
+    total <- input$x + input$y + input$z
+    message(glue("O novo total é {total}"))
+    total
+  })
+  
+  output$total <- renderText({
+    total()
+  })
 }
+
 shinyApp(ui, server)
-
-

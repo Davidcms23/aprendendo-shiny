@@ -1,25 +1,29 @@
+# 5.3.2 Criando um Reprex -------------------------------------------------
+
 library(shiny)
 
+#dput(cars)
+
+dados <- structure(
+  list(speed = c(4, 4, 7, 7, 8, 9, 10, 10, 10, 11, 11,
+                 12, 12, 12, 12, 13, 13, 13, 13, 14, 14, 14, 14, 15, 15, 15, 16,
+                 16, 17, 17, 17, 18, 18, 18, 18, 19, 19, 19, 20, 20, 20, 20, 20,
+                 22, 23, 24, 24, 24, 24, 25),
+       dist = c(2, 10, 4, 22, 16, 10, 18,
+                26, 34, 17, 28, 14, 20, 24, 28, 26, 34, 34, 46, 26, 36, 60, 80,
+                20, 26, 54, 32, 40, 32, 40, 50, 42, 56, 76, 84, 36, 46, 68, 32,
+                48, 52, 56, 64, 66, 54, 70, 92, 93, 120, 85)),
+  class = "data.frame", row.names = c(NA, -50L))
+
 ui <- fluidPage(
-  sliderInput("x", "x", value = 1, min = 0, max = 10),
-  sliderInput("y", "y", value = 2, min = 0, max = 10),
-  sliderInput("z", "z", value = 3, min = 0, max = 10),
-  textOutput("total")
+  selectInput("n", "N", 1:10),
+  plotOutput("plot")
 )
+
 server <- function(input, output, session) {
-  observeEvent(input$x, {
-    message(glue("Autalizando y de {input$y} para {input$x * 2}"))
-    updateSliderInput(session, "y", value = input$x * 2)
-  })
-  
-  total <- reactive({
-    total <- input$x + input$y + input$z
-    message(glue("O novo total é {total}"))
-    total
-  })
-  
-  output$total <- renderText({
-    total()
+  output$plot <- renderPlot({
+    n <- as.numeric(input$n) * 2
+    plot(head(dados, n))
   })
 }
 
